@@ -1,0 +1,16 @@
+rust/otel-arrow-rust/src/otap.rs
+  h_623774b620da8e 1291,1397,2219,2465
+rust/otel-arrow-rust/src/otap/transform.rs
+  h_623774b620da8e 1967,2032
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "aa9056bdfb50c373677d842e2de019ead43c050b",
+  "prompts": {},
+  "humans": {
+    "h_623774b620da8e": {
+      "author": "WenyXu <wenymedia@gmail.com>"
+    }
+  }
+}
