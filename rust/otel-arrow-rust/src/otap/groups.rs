@@ -632,7 +632,7 @@ fn split_non_metric_batches<const N: usize>(
 
         // SAFETY: % panics if the second arg is 0, but we're relying on NonZeroU64 to ensure
         // that can't happen.
-        let prev_batch_size = total_records_seen % max_output_batch.get();
+        let prev_batch_size = total_records_seen % max_output_batch;
         let first_batch_size = (max_output_batch.get() - prev_batch_size) as usize;
         // FIXME: this calculation is broken for logs & traces since it doesn't take into account
         // how we have to limit batch size to accomodate the u16::MAX size limit for non-null IDs.

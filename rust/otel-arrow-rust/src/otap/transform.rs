@@ -1501,7 +1501,7 @@ pub(crate) fn sort_to_indices(sort_columns: &[SortColumn]) -> arrow::error::Resu
             .convert_columns(&sort_arrays)
             .expect("error converting columns for sorting");
         let mut sort: Vec<_> = rows.iter().enumerate().collect();
-        sort.sort_unstable_by(|(_, a), (_, b)| a.cmp(b));
+        sort.sort_unstable_by_key(|(_, row)| *row);
 
         let indices = UInt32Array::from_iter_values(sort.iter().map(|(i, _)| *i as u32));
         Ok(indices)
@@ -1964,7 +1964,7 @@ mod test {
 
     #[test]
     fn test_materialize_parent_id_for_exemplar() {
-        let test_data = vec![
+        let test_data = [
             // p.id, int, f64, expected
             (1, Some(1), None, 1),
             (1, Some(1), None, 2),   // delta = 1
@@ -2029,7 +2029,7 @@ mod test {
 
     #[test]
     fn test_materialize_parent_id_for_exemplar_optional_columns() {
-        let test_data = vec![
+        let test_data = [
             // p.id, int, f64
             (1, Some(1), None),
             (1, Some(1), None),
