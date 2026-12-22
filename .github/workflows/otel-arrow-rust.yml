@@ -1,0 +1,56 @@
+name: otel-arrow-rust
+
+on:
+  pull_request:
+    branches: [greptime-otel-arrow-rust]
+  push:
+    branches: [greptime-otel-arrow-rust]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: rust/otel-arrow-rust
+    steps:
+      # The fork allows only local actions. Check out the PR merge commit on pull requests.
+      - name: Check out source and protobuf definitions
+        working-directory: .
+        run: |
+          git init -q
+          git fetch --no-tags --depth=1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          git submodule update --init --depth=1 proto/opentelemetry-proto
+
+      - name: Install toolchains and protoc
+        run: |
+          rustup toolchain install nightly --profile minimal --component rustfmt
+          rustup toolchain install stable --profile minimal --component clippy
+          sudo apt-get update
+          sudo apt-get install -y protobuf-compiler
+
+      - name: Check formatting
+        run: cargo +nightly fmt --all -- --check
+
+      # Newer prost-build releases generate code incompatible with this branch's OTLP derive.
+      - name: Resolve dependencies with GreptimeDB's prost-build version
+        run: |
+          cargo generate-lockfile
+          cargo update -p prost-build --precise 0.14.1
+
+      - name: Run Clippy
+        run: cargo clippy --locked --all-targets --all-features --workspace -- -D warnings
+
+      - name: Build the test collector
+        working-directory: .
+        run: make otelarrowcol
+
+      - name: Run tests
+        run: cargo test --locked --all-features --workspace
