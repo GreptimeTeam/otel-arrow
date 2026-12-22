@@ -1,0 +1,19 @@
+rust/otel-arrow-rust/Cargo.toml
+  s_65c3d8db9d2f8f::t_3e8863aa91d9b0 26-27,65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "27cbaa5b0daa68e5cdc51983431c2f62c75a7e6d",
+  "prompts": {},
+  "sessions": {
+    "s_65c3d8db9d2f8f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27a62-47be-7b83-b16c-0214dccc49a8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "WenyXu <wenymedia@gmail.com>"
+    }
+  }
+}
