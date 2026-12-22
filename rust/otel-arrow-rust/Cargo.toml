@@ -23,8 +23,8 @@ derive = []
 
 [dependencies]
 ahash = "0.8.11"
-arrow = "56.1"
-arrow-ipc = { version = "56.1", features = ["zstd"] }
+arrow = "59"
+arrow-ipc = { version = "59", features = ["zstd"] }
 ciborium = "0.2.2"
 lazy_static = "1.5"
 num_enum = "0.7"
@@ -62,7 +62,7 @@ rand = "0.9"
 nix = { version = "0.30.0", features = ["process", "signal"] }
 tokio-stream = "0.1.17"
 criterion = { version = "0.7" }
-arrow-schema = "56.0.0"
+arrow-schema = "59"
 pretty_assertions = "1.4.1"
 
 [build-dependencies]
