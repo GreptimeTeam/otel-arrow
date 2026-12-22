@@ -1,0 +1,14 @@
+.github/workflows/otel-arrow-rust.yml
+  h_623774b620da8e 1-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c135a460947cf79b577d9f3b8586f3e0805a52f0",
+  "prompts": {},
+  "humans": {
+    "h_623774b620da8e": {
+      "author": "WenyXu <wenymedia@gmail.com>"
+    }
+  }
+}
